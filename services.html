@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Services | ServiceBook</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">ServiceBook</h2>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Page Heading -->
+        <section class="services-heading">
+            <h1>Explore Our Services</h1>
+            <p>Choose a service and find your preferred available slot.</p>
+        </section>
+
+        <!-- Search and Filter -->
+        <section class="filter-section">
+
+            <label for="searchInput">Search services</label>
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search by service name or ID"
+            >
+
+            <label for="slotFilter">Filter by available slot</label>
+            <select id="slotFilter">
+                <option value="">All Available Slots</option>
+                <option value="09:00">09:00</option>
+                <option value="11:00">11:00</option>
+                <option value="15:30">15:30</option>
+            </select>
+
+        </section>
+
+        <!-- Service List -->
+        <section class="services-container">
+
+            <h2>Available Services</h2>
+
+            <p id="serviceCount" aria-live="polite">
+                Loading services...
+            </p>
+
+            <div id="serviceList" class="service-grid"
+                 aria-live="polite">
+            </div>
+
+            <p id="emptyMessage" hidden>
+                No services found. Please try another search.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 ServiceBook. Practice Project.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
