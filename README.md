@@ -37,8 +37,35 @@ The website allows users to:
 - Available slots are represented as text.
 - Invalid service records are excluded from the displayed services.
 
+## 4. Original-to-Output Workflow
 
-## 4. Project Structure
+The project follows this workflow:
+
+1. **Original input:** The supplied `data/practice-data.csv` file contains 24 synthetic service records.
+2. **Field reference:** `data/data-dictionary.csv` describes the input fields and their meanings.
+3. **Working output:** The service records are converted into JSON format and saved in `data/services.json`.
+4. **Validation:** Service records are checked against the documented constraints. Invalid records, such as records with negative prices, are excluded from the displayed services.
+5. **Website output:** JavaScript reads the JSON data and displays the valid service records on the Services page.
+
+The original practice input is preserved separately from the working JSON output.
+
+## Accessibility
+
+The website is designed with accessibility in mind. Semantic HTML elements, meaningful page structure, readable text and accessible form controls are used where implemented. The pages are designed to support different screen sizes.
+
+## Validation Evidence
+
+The validation results are recorded in `data/validation-template.csv`.
+
+The supporting screenshots are:
+
+- T01: `screenshots/services-page-1.png`
+- T02: `screenshots/empty-services-test.png`
+- T03: `screenshots/constraint-violation-test.png` and `screenshots/constraint-restored-test.png`
+
+Each test records its expected result, observed result, pass/fail status and supporting evidence.
+
+## 5. Project Structure
 
 ```text
 Task-01-Service-Booking/
@@ -65,7 +92,7 @@ Task-01-Service-Booking/
     └── constraint-restored-test.png
 ```
 
-## 5. How to Run the Project
+## 6. How to Run the Project
 
 1. Open the project folder in Visual Studio Code.
 2. Install the Live Server extension.
@@ -73,7 +100,7 @@ Task-01-Service-Booking/
 4. Right-click and select **Open with Live Server**.
 5. Navigate between the Home and Services pages.
 
-## 6. Features
+## 7. Features
 
 - Responsive website layout.
 - Displays 24 service records from a JSON file.
@@ -82,7 +109,7 @@ Task-01-Service-Booking/
 - Basic validation to exclude invalid service records.
 - Book Now button displays the selected service details.
 
-## 7. Validation and Testing
+## 8. Validation and Testing
 
 Three validation scenarios were tested:
 
@@ -96,13 +123,13 @@ Screenshots of the tests are available in the `screenshots/` folder.
 
 Detailed results are recorded in `data/validation-template.csv`.
 
-## 8. Limitations
+## 9. Limitations
 
 - The Book Now button currently displays an alert and does not create an actual booking.
 - The project uses fictional practice data.
 - No backend or database is connected.
 - Invalid service records are excluded from the displayed list.
 
-## 9. Conclusion
+## 10. Conclusion
 
 This project demonstrates responsive web page development, JSON data handling, search and filtering functionality, and basic input validation using HTML, CSS, and JavaScript.
