@@ -1,53 +1,168 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Service Booking | Home</title>
+    <meta name="description" content="Discover services, compare prices and book your preferred time slot with ServiceBook.">
+
+    <title>ServiceBook | Book Services Easily</title>
 
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <!-- Header -->
+    <!-- Navigation -->
     <header>
         <nav class="navbar">
-            <h2 class="logo">ServiceBook</h2>
+            <h2 class="logo">ServiceBook<span class="logo-dot">.</span></h2>
 
             <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html" aria-current="page">Home</a></li>
                 <li><a href="services.html">Services</a></li>
             </ul>
         </nav>
     </header>
 
-    <!-- Main Section -->
     <main>
 
+        <!-- Hero Section -->
         <section class="hero">
-            <h1>Welcome to ServiceBook</h1>
 
-            <p>
-                Find the right service and book your
-                preferred available time slot.
-            </p>
+            <div class="hero-content">
 
-            <a href="services.html" class="btn">
-                Explore Services
-            </a>
+                <span class="hero-badge">
+                    ✦ YOUR SERVICES, SIMPLIFIED
+                </span>
+
+                <h1>
+                    Book the right service.
+                    <span class="gradient-text">At the right time.</span>
+                </h1>
+
+                <p>
+                    Discover trusted services, compare prices and durations,
+                    and choose a time slot that works perfectly for you.
+                    Booking made simple.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="services.html" class="btn">
+                        Explore Services →
+                    </a>
+
+                    <span class="hero-note">
+                        Simple · Convenient · Flexible
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="hero-decoration" aria-hidden="true">
+                <div class="decoration-circle circle-one"></div>
+                <div class="decoration-circle circle-two"></div>
+                <div class="decoration-glow"></div>
+            </div>
+
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+
+            <div class="section-heading">
+                <span class="section-label">WHY SERVICEBOOK?</span>
+                <h2>A better way to book services</h2>
+                <p>Everything you need to make your booking experience easier.</p>
+            </div>
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+                    <div class="feature-icon">⌕</div>
+                    <h3>Easy Discovery</h3>
+                    <p>
+                        Explore available services and find
+                        the one that matches your needs.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">◈</div>
+                    <h3>Clear Information</h3>
+                    <p>
+                        Compare service prices and durations
+                        before making your choice.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">◷</div>
+                    <h3>Flexible Scheduling</h3>
+                    <p>
+                        Choose from available time slots
+                        that suit your schedule.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-section">
+
+            <div class="section-heading">
+                <span class="section-label">GET STARTED</span>
+                <h2>Booking made simple</h2>
+                <p>Three simple steps to find your preferred service.</p>
+            </div>
+
+            <div class="steps-grid">
+
+                <article class="step-card">
+                    <span class="step-number">01</span>
+                    <h3>Explore</h3>
+                    <p>Browse the available services and discover your options.</p>
+                </article>
+
+                <article class="step-card">
+                    <span class="step-number">02</span>
+                    <h3>Compare</h3>
+                    <p>Check the service details, prices and durations.</p>
+                </article>
+
+                <article class="step-card">
+                    <span class="step-number">03</span>
+                    <h3>Book</h3>
+                    <p>Select your preferred available time slot.</p>
+                </article>
+
+            </div>
+
+            <div class="final-cta">
+                <h2>Ready to find your service?</h2>
+                <p>Explore the available services and get started today.</p>
+
+                <a href="services.html" class="btn">
+                    Browse Services →
+                </a>
+            </div>
+
         </section>
 
         <!-- About Section -->
         <section class="about">
-            <h2>About Our Services</h2>
+            <span class="section-label">ABOUT SERVICEBOOK</span>
+            <h2>Simple booking. Better convenience.</h2>
 
             <p>
-                Explore our available services, compare
-                prices and durations, and choose a
-                convenient time slot.
+                ServiceBook is a service booking platform designed
+                to help users explore available services, compare
+                important details and select convenient time slots
+                through a simple and user-friendly interface.
             </p>
         </section>
 
@@ -56,6 +171,7 @@
     <!-- Footer -->
     <footer>
         <p>&copy; 2026 ServiceBook. Practice Project.</p>
+        <p class="footer-subtitle">Making service booking simple and convenient.</p>
     </footer>
 
     <script src="js/script.js"></script>

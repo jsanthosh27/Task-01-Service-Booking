@@ -1,11 +1,14 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Our Services | ServiceBook</title>
+    <meta name="description" content="Explore available services, compare prices and durations, and find your preferred booking slot with ServiceBook.">
+
+    <title>Explore Services | ServiceBook</title>
 
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -15,56 +18,104 @@
     <!-- Navigation -->
     <header>
         <nav class="navbar">
-            <h2 class="logo">ServiceBook</h2>
+            <h2 class="logo">ServiceBook<span class="logo-dot">.</span></h2>
 
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
-                <li><a href="services.html">Services</a></li>
+                <li><a href="services.html" aria-current="page">Services</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
 
-        <!-- Page Heading -->
+        <!-- Services Hero Section -->
         <section class="services-heading">
-            <h1>Explore Our Services</h1>
-            <p>Choose a service and find your preferred available slot.</p>
+
+            <span class="section-label">DISCOVER YOUR OPTIONS</span>
+
+            <h1>Find the right service for you.</h1>
+
+            <p>
+                Explore available services, compare details
+                and choose a convenient time slot.
+            </p>
+
+            <div class="services-hero-note">
+                <span>✦ Easy discovery</span>
+                <span>✦ Clear pricing</span>
+                <span>✦ Flexible scheduling</span>
+            </div>
+
         </section>
 
-        <!-- Search and Filter -->
+        <!-- Search and Filter Section -->
         <section class="filter-section">
 
-            <label for="searchInput">Search services</label>
-            <input
-                type="search"
-                id="searchInput"
-                placeholder="Search by service name or ID"
-            >
+            <div class="filter-intro">
+                <h2>Find your service</h2>
+                <p>Search by service name or ID, or filter by available time.</p>
+            </div>
 
-            <label for="slotFilter">Filter by available slot</label>
-            <select id="slotFilter">
-                <option value="">All Available Slots</option>
-                <option value="09:00">09:00</option>
-                <option value="11:00">11:00</option>
-                <option value="15:30">15:30</option>
-            </select>
+            <div class="filter-control">
+
+                <label for="searchInput">
+                    Search services
+                </label>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search by service name or ID..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+            <div class="filter-control">
+
+                <label for="slotFilter">
+                    Available time slot
+                </label>
+
+                <select id="slotFilter">
+                    <option value="">All Available Slots</option>
+                    <option value="09:00">09:00</option>
+                    <option value="11:00">11:00</option>
+                    <option value="15:30">15:30</option>
+                </select>
+
+            </div>
 
         </section>
 
-        <!-- Service List -->
+        <!-- Available Services -->
         <section class="services-container">
 
-            <h2>Available Services</h2>
+            <div class="services-list-heading">
+                <div>
+                    <span class="section-label">OUR COLLECTION</span>
+                    <h2>Available Services</h2>
+                </div>
+
+                <span class="services-live-label">
+                    <span class="live-dot"></span>
+                    Explore services
+                </span>
+            </div>
 
             <p id="serviceCount" aria-live="polite">
                 Loading services...
             </p>
 
-            <div id="serviceList" class="service-grid"
-                 aria-live="polite">
+            <!-- JavaScript dynamically displays service cards here -->
+            <div
+                id="serviceList"
+                class="service-grid"
+                aria-live="polite">
             </div>
 
+            <!-- Empty Search Result -->
             <p id="emptyMessage" hidden>
                 No services found. Please try another search.
             </p>
@@ -76,6 +127,9 @@
     <!-- Footer -->
     <footer>
         <p>&copy; 2026 ServiceBook. Practice Project.</p>
+        <p class="footer-subtitle">
+            Making service booking simple and convenient.
+        </p>
     </footer>
 
     <script src="js/script.js"></script>

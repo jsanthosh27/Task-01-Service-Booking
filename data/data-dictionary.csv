@@ -1,0 +1,7 @@
+
+field,example,meaning_or_unit
+service_id,SERVICE-0001,Unique service identifier
+name,Service name,Name of the service
+duration_min,60,Duration in minutes
+price,306,Price of the service
+available_slot,09:00,Available booking time

@@ -1,4 +1,4 @@
 test_id,test_case,expected,observed,pass_fail,evidence
-T01,Normal input,All 24 services should display,All 24 services displayed,PASS,Screenshot of services page
-T02,Missing or empty input,Website should show an appropriate message,No services found. Please try another search.,PASS,Screenshot of empty services page
+T01,Normal input,All 24 services should display,All 24 services displayed,PASS,constraint-restored-test.png
+T02,Missing or empty input,Website should show an appropriate message,No services found. Please try another search.,PASS,empty-services-test.png
 T03,Constraint violation,Negative prices should be rejected or flagged,SERVICE-0001 was excluded when price was -306; all 24 services appeared after restoring valid data,PASS,constraint-violation-test.png and constraint-restored-test.png
