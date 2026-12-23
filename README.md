@@ -13,7 +13,7 @@ The website allows users to:
 
 ## Website Preview
 
-![Service Booking Website Preview](screenshots/services-page-1.png)
+![Service Booking Website Preview](screenshots/Task-1/services-page-1.png)
 
 ## 2. Technologies Used
 
