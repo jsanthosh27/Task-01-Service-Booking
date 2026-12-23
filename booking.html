@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book a Service | ServiceBook</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">ServiceBook<span class="logo-dot">.</span></h2>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="booking.html" aria-current="page">Book Now</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Booking Form -->
+    <main class="booking-container">
+
+        <section class="booking-heading">
+            <span class="section-label">RESERVE YOUR SERVICE</span>
+            <h1>Book Your Service</h1>
+            <p>Choose your preferred service and complete your booking.</p>
+        </section>
+
+        <form id="bookingForm" novalidate>
+
+            <div class="form-group">
+                <label for="customerName">Customer Name</label>
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Enter your name"
+                    required
+                >
+                <small class="error-message" id="nameError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="customerEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="customerEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+                <small class="error-message" id="emailError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="serviceSelect">Select Service</label>
+
+                <select id="serviceSelect" name="service" required>
+                    <option value="">Choose a service</option>
+                </select>
+
+                <small class="error-message" id="serviceError"></small>
+            </div>
+
+            <div class="service-details">
+
+                <div class="form-group">
+                    <label for="duration">Duration (minutes)</label>
+                    <input type="text" id="duration" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="price">Price</label>
+                    <input type="text" id="price" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="availableSlot">Available Slot</label>
+                    <input type="text" id="availableSlot" readonly>
+                </div>
+
+            </div>
+
+            <button type="submit" class="booking-button">
+                Confirm Booking
+            </button>
+
+            <div
+                id="bookingMessage"
+                class="booking-message"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+        </form>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 ServiceBook. Practice Project.</p>
+    </footer>
+
+    <!-- Booking Confirmation Popup -->
+    <div id="bookingModal" class="booking-modal" hidden>
+
+        <div class="booking-modal-content"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="modalTitle">
+
+            <div class="success-icon">✓</div>
+
+            <h2 id="modalTitle">Booking Confirmed!</h2>
+
+            <p class="modal-subtitle">
+                Your service booking has been confirmed successfully.
+            </p>
+
+            <div class="booking-summary">
+
+                <h3>Booking Summary</h3>
+
+                <p>
+                    <strong>Customer:</strong>
+                    <span id="summaryName"></span>
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <span id="summaryEmail"></span>
+                </p>
+
+                <p>
+                    <strong>Service:</strong>
+                    <span id="summaryService"></span>
+                </p>
+
+                <p>
+                    <strong>Service ID:</strong>
+                    <span id="summaryId"></span>
+                </p>
+
+                <p>
+                    <strong>Duration:</strong>
+                    <span id="summaryDuration"></span>
+                </p>
+
+                <p>
+                    <strong>Price:</strong>
+                    <span id="summaryPrice"></span>
+                </p>
+
+                <p>
+                    <strong>Available Slot:</strong>
+                    <span id="summarySlot"></span>
+                </p>
+
+            </div>
+
+            <button type="button" id="closeBookingModal"
+                    class="booking-button">
+                Close
+            </button>
+
+        </div>
+    </div>
+
+    <!-- JavaScript: Load only once -->
+    <script src="js/booking.js"></script>
+
+</body>
+</html>

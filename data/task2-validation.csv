@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal booking,Confirmation popup displays booking details,Booking confirmation popup displayed successfully,PASS,screenshots/Task-2/booking-test-1.png
+T02,Empty or missing input,Required field errors appear and confirmation is prevented,Required field errors appeared and popup did not open,PASS,screenshots/Task-2/booking-test-2.png
+T03,Constraint violation,Negative service price is rejected,Service with negative price was rejected and popup did not open,PASS,screenshots/Task-2/booking-test-3.png

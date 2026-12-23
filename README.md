@@ -133,3 +133,44 @@ Detailed results are recorded in `data/validation-template.csv`.
 ## 10. Conclusion
 
 This project demonstrates responsive web page development, JSON data handling, search and filtering functionality, and basic input validation using HTML, CSS, and JavaScript.
+
+## Task 2 – Booking Form Implementation
+
+### Overview
+Implemented a responsive service booking form for the ServiceBook website using HTML, CSS and JavaScript.
+
+### Features
+- Customer name and email input fields.
+- Service selection from the existing service dataset.
+- Automatic display of service duration, price and available slot.
+- Automatic service selection when navigating from the Services page.
+- Required-field and email-format validation.
+- Service data constraint validation.
+- Booking confirmation popup displaying the booking summary.
+
+### Validation and Testing
+Three validation cases were performed:
+
+| Test ID | Test case | Result | Evidence |
+|---|---|---|---|
+| T01 | Normal booking | PASS | `screenshots/booking-test-1.png` |
+| T02 | Empty or missing input | PASS | `screenshots/booking-test-2.png` |
+| T03 | Negative price constraint | PASS | `screenshots/booking-test-3.png` |
+
+Detailed test results are available in `data/task2-validation.csv`.
+
+### Data Workflow
+`practice-data.csv` → `services.json` → `booking.html` → `js/booking.js` → Validation and booking confirmation.
+
+### Assumptions and Limitations
+- The project uses synthetic practice data.
+- Booking confirmation is simulated on the frontend.
+- No backend database or permanent booking storage is implemented.
+- No real payment or email confirmation is processed.
+
+### Setup
+1. Open the project folder in Visual Studio Code.
+2. Run `index.html` using Live Server.
+3. Navigate to the Services page.
+4. Select a service using the Book Now button.
+5. Complete and submit the booking form.

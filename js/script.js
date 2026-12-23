@@ -103,15 +103,12 @@ function displayServices(services) {
         button.className = "book-btn";
         button.textContent = "Book Now";
 
-        button.addEventListener("click", () => {
+       button.addEventListener("click", () => {
 
-            alert(
-                `You selected ${service.name}\n` +
-                `Service ID: ${service.service_id}\n` +
-                `Available Slot: ${service.available_slot}`
-            );
+    window.location.href =
+        `booking.html?service_id=${encodeURIComponent(service.service_id)}`;
 
-        });
+});
 
         card.append(
             heading,
