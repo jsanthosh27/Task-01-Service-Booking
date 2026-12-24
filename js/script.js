@@ -1,7 +1,11 @@
 
 // ServiceBook - Service Display System
+// Task 3 - Mock API Integration
 
 let allServices = [];
+
+// Mock API URL
+const API_URL = "http://localhost:3000/api/services";
 
 // Get HTML elements
 const serviceList = document.getElementById("serviceList");
@@ -10,7 +14,7 @@ const searchInput = document.getElementById("searchInput");
 const slotFilter = document.getElementById("slotFilter");
 const emptyMessage = document.getElementById("emptyMessage");
 
-// Load services from JSON
+// Load services from Mock API
 async function loadServices() {
 
     // This code only runs on the Services page
@@ -18,45 +22,58 @@ async function loadServices() {
         return;
     }
 
+    // Show loading state
+    serviceCount.textContent = "Loading services...";
+    emptyMessage.hidden = false;
+    emptyMessage.textContent = "Please wait. Loading services...";
+    serviceList.replaceChildren();
+
     try {
 
-        const response = await fetch("data/services.json");
+        // Fetch services from Mock API
+        const response = await fetch(API_URL);
 
         if (!response.ok) {
-            throw new Error("Unable to load service data.");
+            throw new Error("Unable to fetch services from Mock API.");
         }
 
-        const data = await response.json();
+        const result = await response.json();
 
-        if (!Array.isArray(data)) {
-            throw new Error("Service data must be a JSON array.");
+        if (!result.success || !Array.isArray(result.data)) {
+            throw new Error("Invalid API response.");
         }
 
+        const data = result.data;
+
+        // Validate service records
         const validServices = data.filter(service => {
-    return (
-        typeof service.service_id === "string" &&
-        typeof service.name === "string" &&
-        Number.isFinite(service.duration_min) &&
-        service.duration_min > 0 &&
-        Number.isFinite(service.price) &&
-        service.price >= 0 &&
-        typeof service.available_slot === "string"
-    );
-});
+            return (
+                typeof service.service_id === "string" &&
+                typeof service.name === "string" &&
+                Number.isFinite(service.duration_min) &&
+                service.duration_min > 0 &&
+                Number.isFinite(service.price) &&
+                service.price >= 0 &&
+                typeof service.available_slot === "string"
+            );
+        });
 
-allServices = validServices;
+        allServices = validServices;
 
+        // Display services
         displayServices(allServices);
 
     } catch (error) {
 
-        console.error("Error:", error);
+        console.error("API Error:", error);
 
         serviceCount.textContent = "Unable to load services.";
 
+        serviceList.replaceChildren();
+
         emptyMessage.hidden = false;
         emptyMessage.textContent =
-            "Could not load service data. Please check your JSON file and run the website using Live Server.";
+            "Could not load services from the Mock API. Please check whether the API server is running.";
 
     }
 }
@@ -103,12 +120,12 @@ function displayServices(services) {
         button.className = "book-btn";
         button.textContent = "Book Now";
 
-       button.addEventListener("click", () => {
+        button.addEventListener("click", () => {
 
-    window.location.href =
-        `booking.html?service_id=${encodeURIComponent(service.service_id)}`;
+            window.location.href =
+                `booking.html?service_id=${encodeURIComponent(service.service_id)}`;
 
-});
+        });
 
         card.append(
             heading,

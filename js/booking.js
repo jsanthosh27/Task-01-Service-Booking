@@ -1,4 +1,6 @@
 
+const API_BASE_URL = "http://localhost:3000/api";
+
 const bookingForm = document.getElementById("bookingForm");
 
 const customerName = document.getElementById("customerName");
@@ -13,29 +15,57 @@ const bookingMessage = document.getElementById("bookingMessage");
 
 const bookingModal = document.getElementById("bookingModal");
 const closeBookingModal = document.getElementById("closeBookingModal");
-console.log("Booking modal:", bookingModal);
-console.log("Close button:", closeBookingModal);
+
 let services = [];
 
 // =========================================
-// LOAD SERVICE DATA
+// LOAD SERVICES FROM MOCK API
 // =========================================
 
 async function loadServices() {
+
+    serviceSelect.disabled = true;
+
+    const loadingOption = document.createElement("option");
+    loadingOption.textContent = "Loading services...";
+    loadingOption.value = "";
+    serviceSelect.replaceChildren(loadingOption);
+
     try {
-        const response = await fetch("data/services.json");
+
+        const response = await fetch(`${API_BASE_URL}/services`);
 
         if (!response.ok) {
-            throw new Error("Unable to load service data.");
+            throw new Error("Unable to load services.");
         }
 
-        services = await response.json();
+        const result = await response.json();
 
-        if (!Array.isArray(services)) {
-            throw new Error("Invalid service data format.");
+        if (!result.success || !Array.isArray(result.data)) {
+            throw new Error("Invalid API response.");
         }
+
+        services = result.data.filter(service =>
+            typeof service.service_id === "string" &&
+            typeof service.name === "string" &&
+            Number.isFinite(service.duration_min) &&
+            service.duration_min > 0 &&
+            Number.isFinite(service.price) &&
+            service.price >= 0 &&
+            typeof service.available_slot === "string" &&
+            service.available_slot.trim() !== ""
+        );
+
+        serviceSelect.replaceChildren();
+
+        const defaultOption = document.createElement("option");
+        defaultOption.value = "";
+        defaultOption.textContent = "Select a service";
+
+        serviceSelect.appendChild(defaultOption);
 
         services.forEach(service => {
+
             const option = document.createElement("option");
 
             option.value = service.service_id;
@@ -43,13 +73,17 @@ async function loadServices() {
                 `${service.name} (${service.service_id})`;
 
             serviceSelect.appendChild(option);
+
         });
+
+        serviceSelect.disabled = false;
 
         // Automatically select service from Services page
         const urlParams = new URLSearchParams(window.location.search);
         const requestedServiceId = urlParams.get("service_id");
 
         if (requestedServiceId) {
+
             const matchingService = services.find(
                 service => service.service_id === requestedServiceId
             );
@@ -61,12 +95,53 @@ async function loadServices() {
         }
 
     } catch (error) {
-        bookingMessage.textContent =
-            "Unable to load services. Please refresh the page or try again.";
 
-        console.error(error);
+        console.error("Services API Error:", error);
+
+        serviceSelect.replaceChildren();
+
+        const errorOption = document.createElement("option");
+        errorOption.value = "";
+        errorOption.textContent = "Unable to load services";
+
+        serviceSelect.appendChild(errorOption);
+
+        bookingMessage.textContent =
+            "Unable to load services. Please check whether the Mock API server is running.";
+
     }
 }
+
+
+// =========================================
+// LOAD EXISTING BOOKINGS FROM MOCK API
+// =========================================
+
+async function loadBookings() {
+
+    try {
+
+        const response = await fetch(`${API_BASE_URL}/bookings`);
+
+        if (!response.ok) {
+            throw new Error("Unable to retrieve bookings.");
+        }
+
+        const result = await response.json();
+
+        if (!result.success || !Array.isArray(result.data)) {
+            throw new Error("Invalid bookings response.");
+        }
+
+        console.log("Existing bookings:", result.data);
+
+    } catch (error) {
+
+        console.error("Bookings API Error:", error);
+
+    }
+}
+
 
 // =========================================
 // DISPLAY SELECTED SERVICE DETAILS
@@ -79,32 +154,43 @@ serviceSelect.addEventListener("change", function () {
     );
 
     if (selectedService) {
+
         durationField.value = selectedService.duration_min;
         priceField.value = "₹" + selectedService.price;
         slotField.value = selectedService.available_slot;
+
     } else {
+
         durationField.value = "";
         priceField.value = "";
         slotField.value = "";
+
     }
+
 });
+
 
 // =========================================
 // VALIDATION ERROR FUNCTIONS
 // =========================================
 
 function showError(elementId, message) {
+
     document.getElementById(elementId).textContent = message;
+
 }
 
 function clearErrors() {
+
     document.querySelectorAll(".error-message").forEach(error => {
         error.textContent = "";
     });
 
     bookingMessage.textContent = "";
     bookingMessage.classList.remove("success-message");
+
 }
+
 
 // =========================================
 // DISPLAY BOOKING CONFIRMATION POPUP
@@ -131,17 +217,18 @@ function showBookingSummary(name, email, service) {
     document.getElementById("summarySlot").textContent =
         service.available_slot;
 
-    // Open confirmation popup
     bookingModal.hidden = false;
 
     closeBookingModal.focus();
+
 }
 
+
 // =========================================
-// BOOKING FORM VALIDATION
+// BOOKING FORM VALIDATION AND API SUBMISSION
 // =========================================
 
-bookingForm.addEventListener("submit", function (event) {
+bookingForm.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
@@ -160,12 +247,9 @@ bookingForm.addEventListener("submit", function (event) {
 
     } else if (name.length < 2) {
 
-        showError(
-            "nameError",
-            "Name must contain at least 2 characters."
-        );
-
+        showError("nameError", "Name must contain at least 2 characters.");
         isValid = false;
+
     }
 
     // Email validation
@@ -178,12 +262,9 @@ bookingForm.addEventListener("submit", function (event) {
 
     } else if (!emailPattern.test(email)) {
 
-        showError(
-            "emailError",
-            "Please enter a valid email address."
-        );
-
+        showError("emailError", "Please enter a valid email address.");
         isValid = false;
+
     }
 
     // Service validation
@@ -193,52 +274,91 @@ bookingForm.addEventListener("submit", function (event) {
 
     if (!selectedService) {
 
-        showError(
-            "serviceError",
-            "Please select a valid service."
-        );
-
+        showError("serviceError", "Please select a valid service.");
         isValid = false;
+
     }
 
-    // Validate service data
-    if (selectedService) {
-
-        if (
-            typeof selectedService.price !== "number" ||
-            !Number.isFinite(selectedService.price) ||
-            selectedService.price < 0 ||
-
-            typeof selectedService.duration_min !== "number" ||
-            !Number.isFinite(selectedService.duration_min) ||
-            selectedService.duration_min <= 0 ||
-
-            typeof selectedService.available_slot !== "string" ||
-            !selectedService.available_slot.trim()
-        ) {
-
-            showError(
-                "serviceError",
-                "This service has invalid details. Please select another service."
-            );
-
-            isValid = false;
-        }
-    }
-
-    // Stop if validation fails
     if (!isValid) {
 
         bookingMessage.textContent =
             "Please correct the errors above and try again.";
 
         return;
+
     }
 
-    // Successful booking: display summary popup
-    showBookingSummary(name, email, selectedService);
+    // Prevent invalid or repeated submissions
+    const submitButton = bookingForm.querySelector('[type="submit"]');
+
+    if (submitButton.disabled) {
+        return;
+    }
+
+    // Show loading state
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting Booking...";
+    bookingMessage.textContent = "Please wait. Processing your booking...";
+
+    try {
+
+        // Send booking to Mock API
+        const response = await fetch(`${API_BASE_URL}/bookings`, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                name: name,
+                email: email,
+                service_id: selectedService.service_id,
+                duration_min: selectedService.duration_min,
+                price: selectedService.price,
+                available_slot: selectedService.available_slot
+
+            })
+
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Booking submission failed.");
+        }
+
+        // Retrieve updated bookings
+        await loadBookings();
+
+        // Show success message
+        bookingMessage.textContent = result.message;
+        bookingMessage.classList.add("success-message");
+
+        // Display confirmation popup
+        showBookingSummary(name, email, selectedService);
+
+        console.log("Booking created:", result.data);
+
+    } catch (error) {
+
+        console.error("Booking API Error:", error);
+
+        bookingMessage.textContent =
+            error.message || "Unable to submit booking. Please try again.";
+
+    } finally {
+
+        // Restore submit button
+        submitButton.disabled = false;
+        submitButton.textContent = "Book Now";
+
+    }
 
 });
+
 
 // =========================================
 // CLOSE BOOKING CONFIRMATION POPUP
@@ -249,28 +369,39 @@ closeBookingModal.addEventListener("click", function () {
     bookingModal.hidden = true;
 
     customerName.focus();
+
 });
 
-// Close popup when clicking outside the popup content
+
+// Close popup when clicking outside
 bookingModal.addEventListener("click", function (event) {
 
     if (event.target === bookingModal) {
+
         bookingModal.hidden = true;
         customerName.focus();
+
     }
+
 });
+
 
 // Close popup with Escape key
 document.addEventListener("keydown", function (event) {
 
     if (event.key === "Escape" && !bookingModal.hidden) {
+
         bookingModal.hidden = true;
         customerName.focus();
+
     }
+
 });
 
+
 // =========================================
-// LOAD SERVICES WHEN PAGE OPENS
+// START APPLICATION
 // =========================================
 
 loadServices();
+loadBookings();

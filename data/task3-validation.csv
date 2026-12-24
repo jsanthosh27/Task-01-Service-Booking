@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal API operation,All 24 services load and a valid booking is saved successfully,Services loaded from API and booking was successfully created,PASS,api-services-test.png and api-booking-test.png
+T02,Empty booking input,Form should reject empty name email and service fields without creating a booking,Validation messages appeared and no booking was created,PASS,empty-booking-test.png
+T03,Constraint violation,API should reject a booking with missing service_id using HTTP 400,API returned HTTP 400 with Missing required booking details and did not save the booking,PASS,constraint-violation-test.png

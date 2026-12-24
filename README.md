@@ -174,3 +174,59 @@ Detailed test results are available in `data/task2-validation.csv`.
 3. Navigate to the Services page.
 4. Select a service using the Book Now button.
 5. Complete and submit the booking form.
+
+## Task 3 – Mock API Integration
+
+### Overview
+Integrated a local mock API into the ServiceBook website using Node.js. The frontend now fetches service data and submits booking details through API endpoints.
+
+### Technologies Used
+- HTML
+- CSS
+- JavaScript
+- Node.js
+- Built-in Node.js HTTP module
+- JSON
+
+### API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/services` | Fetch available services |
+| GET | `/api/bookings` | Retrieve submitted bookings |
+| POST | `/api/bookings` | Submit a new booking |
+
+### Features Implemented
+- Fetch service records from the mock API.
+- Display a loading message while data is being fetched.
+- Display an error message if the API is unavailable.
+- Submit booking details through the API.
+- Validate required booking fields.
+- Reject invalid booking requests.
+- Display booking confirmation after successful submission.
+
+### Validation
+Three test cases were completed:
+- T01: Normal API operation.
+- T02: Empty booking input.
+- T03: Constraint violation – missing required service ID.
+
+Refer to `data/task3-validation.csv` and `screenshots/Task-3/` for validation results and evidence.
+
+### How to Run the Project
+
+1. Open the project folder in VS Code.
+2. Open the terminal.
+3. Start the mock API server:
+
+   `node api/server.js`
+
+4. Keep the API server running.
+5. Open the frontend using VS Code Live Server.
+6. Visit the Services page and test the booking functionality.
+
+### Assumptions and Limitations
+- The API is a local mock API for practice purposes.
+- Booking records are stored in memory and are cleared when the API server restarts.
+- No real customer information or production services are used.
+- The API is intended for local testing and is not production-ready.
